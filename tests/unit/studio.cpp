@@ -2,11 +2,67 @@
 #include "captions.h"
 #include "protocol.h"
 #include "publication.h"
+#include "session.h"
 #include <QtTest>
+
+class BlockSource final : public AudioSource {
+  public:
+    QList<AudioBlock> blocks;
+    std::optional<AudioBlock> read() override {
+        if (blocks.isEmpty())
+            return std::nullopt;
+        return blocks.takeFirst();
+    }
+};
+
+class CountingEngine final : public SpeechEngine {
+  public:
+    int blocks = 0;
+    int ends = 0;
+    QJsonObject request(const QJsonObject &message, int) override {
+        if (message["type"] == "audio")
+            ++blocks;
+        else if (message["type"] == "end")
+            ++ends;
+        return {{"type", "results"}, {"firstNext", blocks}, {"events", QJsonArray{}}};
+    }
+};
 
 class Studio : public QObject {
     Q_OBJECT
   private slots:
+    void descontinuidade_data() {
+        QTest::addColumn<int>("sequence");
+        QTest::addColumn<int>("first");
+        QTest::addColumn<int>("rate");
+        QTest::newRow("bloco-perdido") << 2 << 1 << 16000;
+        QTest::newRow("amostra-repetida") << 1 << 0 << 16000;
+        QTest::newRow("mudanca-de-formato") << 1 << 1 << 48000;
+    }
+    void descontinuidade() {
+        QFETCH(int, sequence);
+        QFETCH(int, first);
+        QFETCH(int, rate);
+        BlockSource source;
+        source.blocks = {{{0.f}, 16000, 0, 0, 0}, {{0.f}, rate, sequence, first, first}};
+        SessionControls controls;
+        CountingEngine engine;
+        QStringList events;
+        auto record = [&](QJsonObject e) { events << e["type"].toString(); };
+        QVERIFY_EXCEPTION_THROWN(processStream({}, controls, record, source, engine), std::runtime_error);
+        QCOMPARE(engine.blocks, 1);
+        QCOMPARE(engine.ends, 0);
+        QCOMPARE(events, QStringList{"level"});
+
+        // Restart with a fresh inference engine and a different input clock.
+        source.blocks = {{{0.f}, 44100, 0, 0, 200}};
+        CountingEngine restarted;
+        events.clear();
+        processStream({}, controls, record, source, restarted);
+        QCOMPARE(restarted.blocks, 1);
+        QCOMPARE(restarted.ends, 1);
+        QCOMPARE(events, (QStringList{"level", "done"}));
+    }
     void protocolo() {
         auto bytes = frame({{"type", "open"}});
         QCOMPARE(payloadLength(bytes.data()), quint32(bytes.size() - 4));

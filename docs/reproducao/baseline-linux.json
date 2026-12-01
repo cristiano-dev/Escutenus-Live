@@ -1,0 +1,207 @@
+{
+  "ambiente": "Linux-7.0.0-44-generic-x86_64-desconhecido-with-glibc2.43",
+  "duracao_s": 650.0026875,
+  "sha256": {
+    "wav": "b506b7e9f2a17ecd915e0423bf37063f650cef1bb9456166640cd05a7ffcf3a3",
+    "asr": "3fc991d3badad7277c11030a7519832cddaf2057aafed6d4b25147e953a070b1",
+    "diar": "08456d9e22cd9a323c0364d98375f3746d6e68507ebb705cd46438c534c7a3a1"
+  },
+  "referencia_sha256": "e51bcd303bb96f7cd4c711ec83f1ac2629168002db198d115c6b91dafb84276e",
+  "normalizacao": "NFC, casefold, decomposição NFD sem diacríticos, palavras alfanuméricas; sem expansão numérica.",
+  "configuracao": {
+    "language": "pt-BR",
+    "segmentMs": 8000,
+    "endpointMs": 800,
+    "source": "wav"
+  },
+  "execucoes": {
+    "gtx960_sem_itn": {
+      "build": {
+        "commit": "aa35031704586f8df4c08a0612f777784d2542c6",
+        "type": "build",
+        "version": "0.1.0-dev+local"
+      },
+      "runtime": {
+        "backend": "CUDA0",
+        "itn": [],
+        "runtime": "nemo-speech-asr 0.4.0",
+        "type": "ready",
+        "version": 1,
+        "warning": ""
+      },
+      "wer": {
+        "referencia": 1668,
+        "substituicoes": 54,
+        "delecoes": 14,
+        "insercoes": 25,
+        "taxa": 0.05575539568345324
+      },
+      "wer_com_acentos": {
+        "referencia": 1668,
+        "substituicoes": 55,
+        "delecoes": 14,
+        "insercoes": 25,
+        "taxa": 0.05635491606714628
+      },
+      "pontuacao": {
+        "referencia": 156,
+        "substituicoes": 0,
+        "delecoes": 153,
+        "insercoes": 0,
+        "taxa": 0.9807692307692307
+      },
+      "wer_texto_escrito": {
+        "referencia": 1668,
+        "substituicoes": 54,
+        "delecoes": 14,
+        "insercoes": 25,
+        "taxa": 0.05575539568345324
+      },
+      "expressoes_alteradas": 0,
+      "itn_ms": {
+        "total": 0.0,
+        "p95": 0.0
+      },
+      "tempo_s": 249.19841448100124,
+      "rtf": 0.3833805909933276
+    },
+    "gtx960_itn_loopback": {
+      "build": {
+        "commit": "aa35031704586f8df4c08a0612f777784d2542c6",
+        "type": "build",
+        "version": "0.1.0-dev+local"
+      },
+      "runtime": {
+        "backend": "CUDA0",
+        "itn": [
+          "cardinais",
+          "ordinais",
+          "horários",
+          "datas",
+          "reais",
+          "porcentagens",
+          "medidas"
+        ],
+        "runtime": "nemo-speech-asr 0.4.0",
+        "type": "ready",
+        "version": 1,
+        "warning": ""
+      },
+      "wer": {
+        "referencia": 1668,
+        "substituicoes": 54,
+        "delecoes": 14,
+        "insercoes": 25,
+        "taxa": 0.05575539568345324
+      },
+      "wer_com_acentos": {
+        "referencia": 1668,
+        "substituicoes": 55,
+        "delecoes": 14,
+        "insercoes": 25,
+        "taxa": 0.05635491606714628
+      },
+      "pontuacao": {
+        "referencia": 156,
+        "substituicoes": 0,
+        "delecoes": 153,
+        "insercoes": 0,
+        "taxa": 0.9807692307692307
+      },
+      "wer_texto_escrito": {
+        "referencia": 1668,
+        "substituicoes": 70,
+        "delecoes": 37,
+        "insercoes": 25,
+        "taxa": 0.07913669064748201
+      },
+      "expressoes_alteradas": 15,
+      "itn_ms": {
+        "total": 1096.459,
+        "p95": 23.304
+      },
+      "tempo_s": 659.9821320789997,
+      "rtf": 1.0153529281815465
+    }
+  },
+  "loopback": {
+    "caracteres_previstos": 9825,
+    "caracteres_recebidos": 9825,
+    "texto_identico": true,
+    "linhas": 330,
+    "sha256_recebido": "9e33c1c048b629d25a50c2833c4ce0ef68e0a0f092c707c9778f5d918a4b705d",
+    "eventos": {
+      "escutando": 1,
+      "conexão": 1,
+      "bytes": 5616,
+      "telnet": 2,
+      "controle-direto": 1,
+      "limpeza": 2,
+      "roll-up": 1,
+      "preâmbulo": 330,
+      "texto": 4974,
+      "nova-linha": 329,
+      "fim-controle": 1,
+      "desconexão": 1
+    }
+  },
+  "pacote_linux_cpu": {
+    "arquivo": "escutenus-live-0.1.0-dev-ddbe22b85e7a-linux-x86_64-cpu.tar.gz",
+    "sha256": "58754d5b6995d5f3e436cc4af0a45422430785c25925b63a05d50ab0f690459a",
+    "previa_6s": {
+      "parcial": true,
+      "final": true,
+      "erro": false
+    }
+  },
+  "acustico_cpu": {
+    "duracao_s": 9,
+    "blocos": 113,
+    "palavras": 16,
+    "finais": 3,
+    "runtime": {
+      "backend": "CPU",
+      "itn": [
+        "cardinais",
+        "ordinais",
+        "horários",
+        "datas",
+        "reais",
+        "porcentagens",
+        "medidas"
+      ],
+      "runtime": "nemo-speech-asr 0.3.0",
+      "type": "ready",
+      "version": 1,
+      "warning": ""
+    },
+    "resultado": "Continuidade e domínio dos rótulos em mistura sintética; qualidade temporal pendente de referência humana."
+  },
+  "retencao_cpu": {
+    "segundos": 18,
+    "gatilho_frames": 400,
+    "minimo_retido_frames": 200,
+    "frames_com_reserva": 1144,
+    "primeiro_frame_apos_liberacao": 1408
+  },
+  "retencao_gtx960": {
+    "duracao_s": 1304.005375,
+    "build": {
+      "commit": "aa35031704586f8df4c08a0612f777784d2542c6",
+      "type": "build",
+      "version": "0.1.0-dev+local"
+    },
+    "runtime": {
+      "backend": "CUDA0",
+      "itn": [],
+      "runtime": "nemo-speech-asr 0.4.0",
+      "type": "ready",
+      "version": 1,
+      "warning": ""
+    },
+    "palavras_rotuladas_antes_de_20_min": 3073,
+    "palavras_rotuladas_apos_20_min": 277,
+    "resultado": "continuidade de sessão e presença de rótulos após horizonte de compactação",
+    "avaliacao_temporal": "pendente de referência humana"
+  }
+}

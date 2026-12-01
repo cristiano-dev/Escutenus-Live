@@ -1,6 +1,6 @@
 # Validação observada em 30 de novembro de 2026
 
-Ambiente Linux x86-64 Ubuntu 26.04, Intel Xeon E3-1240 V2, GCC 15.2, Qt/Qt Test 6.10.2, CMake 4.4.3 e Ninja. Modelos GGUF Q8_0 e gramáticas identificados pelos manifestos de reprodução. O perfil CPU usa NeMo-Speech.cpp v0.3.0. O perfil CUDA de laboratório foi executado fora da sandbox com a GTX 960 e seu runtime 0.4.0 identificado por hash. Os ensaios de inferência abaixo ocorreram na árvore de desenvolvimento sobre aa350317 com a identificação 0.1.0-dev+local.
+Ambiente Linux x86-64 Ubuntu 26.04, Intel Xeon E3-1240 V2, GCC 15.2, Qt/Qt Test 6.10.2, CMake 4.4.3 e Ninja. Modelos GGUF Q8_0 e gramáticas identificados pelos manifestos de reprodução. O perfil CPU usa NeMo-Speech.cpp v0.3.0. O perfil CUDA de laboratório foi executado fora da sandbox com a GTX 960 e seu runtime 0.4.0 identificado por hash. Os ensaios de referência integral e comparação com o CLI ocorreram na árvore de desenvolvimento sobre aa350317 com a identificação 0.1.0-dev+local.
 
 | Ensaio | Resultado observado |
 |---|---|
@@ -18,3 +18,15 @@ Ambiente Linux x86-64 Ubuntu 26.04, Intel Xeon E3-1240 V2, GCC 15.2, Qt/Qt Test 
 Os oito identificadores apareceram na sessão de referência. A ausência de locutores.json impede quantificar a acurácia das trocas e a correspondência com a palavra humana. Falta uma referência humana da forma escrita para avaliar a qualidade editorial de ITN. Os tempos do relatório são desta execução e deste hardware.
 
 A validação SDI de ponta a ponta exige DeckLink, HD9084 e decoder no destino. Permanecem para o ambiente de transmissão: recepção física dos caracteres e controles, sincronismo audiovisual e continuidade durante o turno real de operação. O projeto contém build e instalador Windows. A execução nativa do aplicativo e do instalador Windows ainda precisa de uma bancada Windows.
+
+## Pacote Linux e testes de regressão
+
+O pacote de desenvolvimento CPU foi compilado a partir do commit `ddbe22b85e7a2f9d3dc1a0d4e0b2b6235efd0580` e extraído em outra pasta no mesmo host. Todos os arquivos listados em `SHA256SUMS` passaram na verificação. Com o áudio de seis segundos e os pesos importados de um pacote offline, a janela Qt executada fora de tela exibiu texto provisório e final e terminou sem erro. O pacote depende de Qt e PortAudio instalados no sistema. O manifesto da execução registra o SHA-256 do arquivo distribuído, os hashes de áudio e pesos e a linha de base do benchmark. [Linha de base Linux](reproducao/baseline-linux.json)
+
+| Verificação | Resultado observado |
+|---|---|
+| CTest, perfil Linux completo | Três suítes aprovadas. Gramática com sete classes e 12 expressões, componentes Qt e nove testes de integração. |
+| CTest, perfil sem modelos e sem SDK | Duas suítes aprovadas. Perda de bloco, amostra repetida e alteração da taxa interromperam o fluxo antes de alimentar o motor com o bloco afetado. A sessão seguinte iniciou com uma nova base temporal. |
+| Mistura acústica na CPU | Nove segundos, 113 blocos, 16 palavras e três finais. O teste verificou continuidade na passagem entre silêncio, ruído, mistura e fala isolada. |
+| Retenção de frames no NeMo v0.3.0 | Com a reserva de frames ativa, o stream conservou os 1.144 frames emitidos desde o início. Após liberação e continuação do áudio, o primeiro índice retido avançou para 1.408. |
+| Sessão contínua na GTX 960 | Um único fluxo de 1.304,005 s (21 min 44 s), no perfil CUDA 0.4.0, terminou com o relógio de origem crescente. Houve 3.073 palavras com rótulo antes do minuto 20 e 277 a partir desse ponto. |

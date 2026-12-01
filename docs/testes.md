@@ -44,6 +44,29 @@ A opção `--speakers locutores.json` usa uma lista `{"words":[{"start":1000,"te
 
 Para comparação com o upstream, selecione o mesmo perfil, pesos, idioma, endpoint, bloco e backend e use `nemo-speech transcribe trecho.wav --stream --endpointing --device cpu --model ASR --diarize --diar-model DIAR --word-times --language pt --format json --no-batching`. No comparativo de 16 s foi usado `segmentMs=30000`, sem corte forçado no trecho. Compare em ordem cada tupla (texto, início, fim, locutor), convertendo os segundos do CLI em milissegundos.
 
+## Ensaios adicionais com modelos locais
+
+O ensaio acústico cria um WAV temporário de nove segundos a partir da referência PCM16 mono de 16 kHz. Ele intercala silêncio, ruído com semente fixa, dois trechos sobrepostos e fala isolada. Verifica o relógio dos blocos, os níveis nos extremos, os tempos emitidos e o domínio dos rótulos de locutor.
+
+```sh
+python3 tests/acoustic.py --runner build/live/escutenus-run --config sessao.json --output reports/acustico.json
+python3 tools/audit_run.py reports/loopback-01/configurado
+```
+
+Para verificar a correção upstream #70 diretamente no modelo de diarização, use o checkout CPU indicado nas instruções de compilação. O ensaio reduz o gatilho de compactação para 400 frames e a retenção para 200. Ele mantém uma reserva para a atribuição de palavras no início do stream, alimenta 12 segundos de áudio, libera a reserva e alimenta outros seis segundos. O teste exige que os frames iniciais sobrevivam enquanto a reserva existir e que o buffer avance após a liberação.
+
+```sh
+cmake -S "$NEMO_SRC" -B "$NEMO_BUILD" -DCMAKE_PROJECT_TOP_LEVEL_INCLUDES="$PWD/tests/upstream-checks.cmake"
+cmake --build "$NEMO_BUILD" --target escutenus-test-retention
+"$NEMO_BUILD/escutenus-test-retention" "$DIAR_GGUF"
+```
+
+Para verificar a prévia do pacote extraído, informe um arquivo de sessão com modelos locais e um WAV curto com fala. O comando abaixo usa o backend de janelas fora de tela do Qt, aciona **Iniciar prévia** e encerra ao concluir o WAV. O resultado registra se os dois campos da janela receberam texto. O projeto habilita esse comando nos builds com testes.
+
+```sh
+QT_QPA_PLATFORM=offscreen OMP_THREAD_LIMIT=2 OMP_WAIT_POLICY=PASSIVE "$PACOTE/bin/escutenus-live" --test-preview --config sessao-curta.json
+```
+
 ## Cadeia física
 
 No ambiente de transmissão, anote placa, modelo e firmware do Evertz, driver, formato SDI, canal de áudio/CC, decoder e roteamento. Confirme o nível de canal com sinal conhecido. Abra a prévia e comute entre vozes. Após iniciar envio, confira no decoder a inserção e a recepção, os acentos em “ação, já, órgão”, as trocas, as quebras, roll-up e limpeza. Interrompa e restabeleça o TCP durante uma frase. Registre também silêncio, mudança de microfone, sobreposição, exclusão de conteúdo anterior e troca de fonte. Meça latência entre referência audiovisual e exibição, p95/máximo, descartes e continuidade durante o período de produção desejado. Uma conexão TCP atesta conectividade de rede.
