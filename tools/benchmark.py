@@ -15,6 +15,8 @@ import unicodedata
 import wave
 from pathlib import Path
 
+from wer import print_summary, save_summary, wer_limit
+
 
 def words(text, accents=False):
     text = unicodedata.normalize("NFC", text).casefold()
@@ -171,22 +173,22 @@ def execute(args, cfg, folder, send):
         commands.append("--send")
     events_file = folder / "eventos.jsonl"
     started = time.monotonic()
-    with events_file.open("wb") as out:
-        status = subprocess.run(commands, stdout=out).returncode
+    diagnostics = folder / "runner.stderr.log"
+    with events_file.open("wb") as out, diagnostics.open("wb") as err:
+        status = subprocess.run(commands, stdout=out, stderr=err).returncode
     elapsed = time.monotonic() - started
     events = [
         json.loads(line)
         for line in events_file.read_text(encoding="utf-8").splitlines()
     ]
-    failures = [
-        e.get("text", "")
-        for e in events
-        if e["type"] == "error"
+    failed = any(
+        e["type"] == "error"
         or (e["type"] == "notice" and "Envio interrompido" in e.get("text", ""))
-    ]
-    if status or failures or not any(e["type"] == "done" for e in events):
+        for e in events
+    )
+    if status or failed or not any(e["type"] == "done" for e in events):
         raise RuntimeError(
-            f"Falha de execução ({status}) {failures}; consulte {events_file}"
+            f"Falha de execução (código {status}). Consulte {events_file} e {diagnostics}"
         )
     finals = [e for e in events if e["type"] == "final"]
     report = evaluate(args.reference.read_text(encoding="utf-8-sig"), finals)
@@ -219,7 +221,7 @@ def main():
     p.add_argument("--speakers", type=Path)
     p.add_argument("--written", type=Path, help="Referência humana de ITN")
     p.add_argument("--tolerance", type=int, default=400)
-    p.add_argument("--max-wer", type=float)
+    p.add_argument("--max-wer", type=wer_limit)
     p.add_argument("--max-rtf", type=float)
     p.add_argument("--compare-itn", action="store_true")
     p.add_argument("--simulator", action="store_true")
@@ -332,9 +334,12 @@ def main():
     target.write_text(
         json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
     )
-    print(target)
-    return 0 if success else 1
+    save_summary(report, args.output / "resumo-wer.json")
+    return print_summary(report, target)
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except (RuntimeError, OSError, ValueError, subprocess.TimeoutExpired) as exc:
+        sys.exit(str(exc))

@@ -44,6 +44,31 @@ A opção `--speakers locutores.json` usa uma lista `{"words":[{"start":1000,"te
 
 Para comparação com o upstream, selecione o mesmo perfil, pesos, idioma, endpoint, bloco e backend e use `nemo-speech transcribe trecho.wav --stream --endpointing --device cpu --model ASR --diarize --diar-model DIAR --word-times --language pt --format json --no-batching`. No comparativo de 16 s foi usado `segmentMs=30000`, sem corte forçado no trecho. Compare em ordem cada tupla (texto, início, fim, locutor), convertendo os segundos do CLI em milissegundos.
 
+## Consultar o WER e conferir o contexto
+
+O benchmark imprime uma linha por variante com a taxa de erro lexical, as palavras da referência (N), as substituições (S), as deleções (D) e as inserções (I). Um limite configurado é avaliado com a precisão integral da taxa. O caminho final aponta para o relatório completo.
+
+```sh
+ctest --test-dir build/rapido -R '^wer$' --output-on-failure
+python3 tools/wer.py reports/referencia-gpu-literal
+python3 tools/wer.py reports/referencia-gpu-literal --max-wer 0.08
+```
+
+A consulta lê `resumo-wer.json` e, em execuções antigas, `relatorio.json`. Pode ser repetida sem carregar os modelos. O limite de consulta vale apenas para o comando atual. O código de saída é 0 para sucesso, 1 quando um limite é excedido ou o benchmark original reprovou, e 2 para relatório inválido ou erro de uso.
+
+| Arquivo local | O que consultar |
+|---|---|
+| `resumo-wer.json` | Contagens, taxa e critérios de aceitação. |
+| `relatorio.json` | Texto produzido, diferenças com a referência, texto após ITN, versões e configurações. |
+| `<variante>/eventos.jsonl` | Hipóteses e finais na ordem de emissão, com tempos e locutores quando disponíveis. |
+| `<variante>/runner.stderr.log` | Diagnóstico do processo em novas execuções. Pode conter transcrição. |
+
+Para revisar a transcrição e o diff de uma variante em um editor, é possível extraí-los para um arquivo local. Por exemplo, com o utilitário opcional `jq`:
+
+```sh
+jq -r '.execucoes.configurado | .transcricao, "", (.diferencas[])' reports/referencia-gpu-literal/relatorio.json > reports/referencia-gpu-literal/revisao.txt
+```
+
 ## Ensaios adicionais com modelos locais
 
 O ensaio acústico cria um WAV temporário de nove segundos a partir da referência PCM16 mono de 16 kHz. Ele intercala silêncio, ruído com semente fixa, dois trechos sobrepostos e fala isolada. Verifica o relógio dos blocos, os níveis nos extremos, os tempos emitidos e o domínio dos rótulos de locutor.

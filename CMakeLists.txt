@@ -88,6 +88,7 @@ if(BUILD_TESTING)
   target_compile_definitions(escutenus-live PRIVATE LIVE_UI_TESTS)
   find_package(Qt6 REQUIRED COMPONENTS Test)
   find_package(Python3 REQUIRED COMPONENTS Interpreter)
+  add_test(NAME wer COMMAND "${Python3_EXECUTABLE}" "${PROJECT_SOURCE_DIR}/tests/test_wer.py")
   if(NEMO_PREFIX AND NEMO_SOURCE AND UNIX)
     add_test(NAME gramatica-pt COMMAND "${Python3_EXECUTABLE}" "${PROJECT_SOURCE_DIR}/tests/itn.py"
       "$<TARGET_FILE:escutenus-worker>" "${PROJECT_SOURCE_DIR}/assets/itn/pt")

@@ -34,6 +34,13 @@ registrar commits e criar tags de versão.
 
 ## Verificação e relato
 
+- Para consultar WER, use `python3 tools/wer.py reports/<execucao>`. Reaproveite
+  a execução quando o objetivo for consultar o resultado ou experimentar um
+  limite. Execute o benchmark para medir outra versão, configuração ou amostra.
+- Leve para a conversa o WER, N/S/D/I, o resultado do limite quando houver e
+  o caminho do relatório. Para investigar uma divergência, abra localmente
+  a variante e o trecho necessário. Uma linha de JSON pode conter toda a
+  transcrição. Os comandos e os arquivos de contexto estão em [docs/testes.md](docs/testes.md).
 - Use testes rápidos sem modelos para mudanças que possam ser verificadas
   dessa forma. Use WAV, fontes simuladas e o simulador Evertz nos testes de
   integração adequados.
