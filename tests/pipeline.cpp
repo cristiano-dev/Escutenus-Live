@@ -22,18 +22,18 @@ class ReferenceEngine final : public SpeechEngine {
             next += pcm.size() / 4;
             if (count == 0 && std::bit_cast<float>(qFromLittleEndian<quint32>(pcm.constData())) != 0.5f)
                 fail("Conversão do canal WAV incorreta");
-            events.append(QJsonObject{{"type", "partial"}, {"text", count++ ? "revisado" : "provisório"}});
+            events.append(QJsonObject{{"type", "partial"}, {"text", count++ ? "revisado" : "Olá pessoal"}});
         } else {
             if (qEnvironmentVariableIsSet("ESC_TEST_BURST")) {
                 for (int i = 1; i <= 24; ++i)
                     events.append(QJsonObject{{"type", "final"}, {"text", QString("linha%1").arg(i)}});
             }
             QJsonArray words;
-            for (auto pair : {qMakePair(1, "ação"), qMakePair(2, "já.")})
+            for (auto pair : {qMakePair(1, "Oi"), qMakePair(1, "pessoal"), qMakePair(2, "ação"), qMakePair(2, "já.")})
                 words.append(
                     QJsonObject{{"speaker", pair.first}, {"text", pair.second}, {"start", 80}, {"end", 80}});
             events.append(
-                QJsonObject{{"type", "final"}, {"words", words}, {"display", words}, {"text", "ação já."}});
+                QJsonObject{{"type", "final"}, {"words", words}, {"display", words}, {"text", "Oi pessoal ação já."}});
         }
         return {{"type", "results"}, {"events", events}, {"firstNext", next}};
     }

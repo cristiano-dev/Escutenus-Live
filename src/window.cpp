@@ -232,7 +232,7 @@ class Window final : public QMainWindow {
             latency->setText(QString::number(level["lagMs"].toInt()) + " ms");
         }
         if (!partial.isEmpty())
-            preview->setPlainText(partial["text"].toString());
+            preview->setPlainText(partial["caption"].toString());
 #ifdef LIVE_UI_TESTS
         observedPartial |= !preview->toPlainText().isEmpty();
         observedFinal |= !confirmed->toPlainText().isEmpty();

@@ -34,3 +34,19 @@ sha256sum build/gramaticas/pt/*.far
 ```
 
 O wheel NeMo Text Processing usado tem SHA-256 dd78657a0f031023de8b2c8fee6b55d71f444485826f7b507881e407afa5d804. O wheel Pynini cp312 Linux usado tem SHA-256 574985fb1cae220ac96caa30476d764fe6d8991cc4f378d83e276591118eb10a. O empacotamento Python padrão do NeMo declara Pynini 2.1.6.post1. O gerador foi ensaiado com a combinação explicitamente indicada. A execução normal do aplicativo usa somente os FAR compilados. Os hashes do conjunto distribuído estão em `docs/reproducao/gramaticas.sha256`.
+
+## Restaurador de vírgulas em português
+
+Os pesos da versão 1 estão em `assets/punctuation/pt-comma.tsv`, incorporados aos executáveis pelo Qt. O treino usa Porttinari-base 2.1 (Universal Dependencies r2.16). A atribuição e a licença CC BY 4.0 acompanham os pacotes em `packaging/licenses/Porttinari.txt`. [Fonte dos dados](https://github.com/UniversalDependencies/UD_Portuguese-Porttinari/tree/r2.16)
+
+Para reproduzir, use NumPy 2.3.5 e SciPy 1.16.3 e execute o comando abaixo a partir da raiz. Essas bibliotecas são usadas no treino. O aplicativo executa o classificador em C++.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python3 tools/train_commas.py pt_porttinari-ud-train.conllu pt_porttinari-ud-test.conllu assets/punctuation/pt-comma.tsv
+```
+
+| Artefato | SHA-256 |
+|---|---|
+| Treino r2.16 | `d9d3d76ac9ac8cb569c42a698cc60721e088db7c7e90401582aab68aa9ca85d3` |
+| Teste r2.16 | `08e51c3687f2800ea45445cb48c7030832984c316b1c39757606499b8e7577b9` |
+| Pesos TSV v1 | `23846fa60f5b985b4603b886201d48c345af8278f32dfa9b6077d1e44f33f4f5` |

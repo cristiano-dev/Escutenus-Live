@@ -6,7 +6,7 @@ class CaptionBuilder {
     int previous = 0;
 
   public:
-    QString confirmed(const QJsonObject &result);
+    QString confirmed(const QJsonObject &result, bool portuguese = true);
 };
 class Encoder608 {
     int service, height, column = 0;

@@ -1,0 +1,10 @@
+O classificador de vírgulas do Escutenus Live contém pesos derivados da
+porção jornalística Porttinari-base de Magali Sanches Duran, Lucelene Lopes,
+Maria das Graças Volpe Nunes e Thiago Alexandre Salgueiro Pardo (2023).
+Corpus Porttinari 2.1 na distribuição Universal Dependencies r2.16:
+https://github.com/UniversalDependencies/UD_Portuguese-Porttinari/tree/r2.16
+
+O Escutenus Live extraiu contextos de palavras e treinou uma regressão
+logística com os textos da partição de treino. O corpus e os pesos derivados
+são disponibilizados sob Creative Commons Atribuição 4.0 Internacional.
+https://creativecommons.org/licenses/by/4.0/

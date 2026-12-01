@@ -128,8 +128,12 @@ class Recognizer {
                     itn.reset();
                 }
             }
+            QString language;
+            if (nemo_speech_asr_result_language_count(ptr, 0) == 1)
+                language = QString::fromUtf8(nemo_speech_asr_result_language_code(ptr, 0, 0));
             events.append(QJsonObject{{"type", final ? "final" : "partial"},
                                       {"text", text},
+                                      {"language", language},
                                       {"words", words},
                                       {"display", display},
                                       {"finalId", final ? nextFinalId++ : -1},

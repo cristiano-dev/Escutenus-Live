@@ -70,6 +70,8 @@ class Integration(unittest.TestCase):
                 run = self.run_pipe(0, ms)
                 self.assertEqual(run.returncode, 0, run.stderr)
                 events = [json.loads(s) for s in run.stdout.splitlines()]
+                partial = next(e for e in events if e["type"] == "partial")
+                self.assertEqual((partial["text"], partial["caption"]), ("Olá pessoal", "Olá, pessoal"))
                 levels = [e for e in events if e["type"] == "level"]
                 self.assertEqual(levels[-1]["seq"], len(levels) - 1)
                 self.assertEqual(
@@ -78,7 +80,7 @@ class Integration(unittest.TestCase):
                 self.assertTrue(all(e["peak"] == 0.5 for e in levels))
                 self.assertEqual(
                     [e["caption"] for e in events if e["type"] == "final"],
-                    [">> L1 ação >> L2 já."],
+                    [">> L1 Oi, pessoal >> L2 ação já."],
                 )
                 self.assertEqual(events[-1]["type"], "done")
 
@@ -125,7 +127,7 @@ class Integration(unittest.TestCase):
         logs = [json.loads(s) for s in sim.communicate(timeout=5)[0].splitlines()]
         screens = " ".join(" ".join(e["tela"]) for e in logs if e["evento"] == "texto")
         self.assertNotIn("linha2 ", screens)
-        self.assertIn(">> L1 ação >> L2 já.", screens)
+        self.assertIn(">> L1 Oi, pessoal >> L2 ação já.", screens)
 
     def test_truncated_wav(self):
         self.audio(16000)
@@ -143,10 +145,10 @@ class Integration(unittest.TestCase):
         self.assertFalse(any(e["evento"] == "erro" for e in logs), logs)
         self.assertTrue({"xoff", "xon"} <= {e["evento"] for e in logs})
         screens = [e["tela"][-1] for e in logs if e["evento"] == "texto"]
-        self.assertEqual(screens[-1], ">> L1 ação >> L2 já.")
+        self.assertEqual(screens[-1], ">> L1 Oi, pessoal >> L2 ação já.")
         raw = bytes.fromhex("".join(e["hex"] for e in logs if e["evento"] == "bytes"))
         self.assertIn(bytes.fromhex("013320342043310d00142c14251460"), raw)
-        self.assertNotIn(b"provis", raw)
+        self.assertNotIn(b"revisado", raw)
         self.assertTrue(raw.endswith(bytes.fromhex("142c03")))
 
     def test_disconnect_and_new_session(self):
@@ -157,7 +159,7 @@ class Integration(unittest.TestCase):
         log = [json.loads(s) for s in sim.communicate(timeout=6)[0].splitlines()]
         self.assertEqual(sum(item["evento"] == "controle-direto" for item in log), 2)
         self.assertEqual(
-            sum(item.get("tela", [""])[-1] == ">> L1 ação >> L2 já." for item in log), 1
+            sum(item.get("tela", [""])[-1] == ">> L1 Oi, pessoal >> L2 ação já." for item in log), 1
         )
 
     def test_decoder_wrap_clear_flow(self):

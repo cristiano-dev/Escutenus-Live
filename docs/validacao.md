@@ -30,3 +30,11 @@ O pacote de desenvolvimento CPU foi compilado a partir do commit `ddbe22b85e7a2f
 | Mistura acústica na CPU | Nove segundos, 113 blocos, 16 palavras e três finais. O teste verificou continuidade na passagem entre silêncio, ruído, mistura e fala isolada. |
 | Retenção de frames no NeMo v0.3.0 | Com a reserva de frames ativa, o stream conservou os 1.144 frames emitidos desde o início. Após liberação e continuação do áudio, o primeiro índice retido avançou para 1.408. |
 | Sessão contínua na GTX 960 | Um único fluxo de 1.304,005 s (21 min 44 s), no perfil CUDA 0.4.0, terminou com o relógio de origem crescente. Houve 3.073 palavras com rótulo antes do minuto 20 e 277 a partir desse ponto. |
+
+## Restauração de vírgulas (1º de dezembro de 2026)
+
+No Linux x86-64 com NeMo-Speech.cpp 0.3.0 em CPU, o WAV derivado de seis segundos passou de zero a três vírgulas na saudação, tanto na prévia quanto na legenda confirmada. Duas estão nas posições da referência humana e a terceira separa “Oi” do vocativo. O campo `caption` recebe a forma exibida e o campo `text` conserva a hipótese do motor.
+
+No teste jornalístico independente do Porttinari r2.16, o classificador isolado acertou 273 posições, inseriu 43 vírgulas extras e omitiu 1.474 (precisão de 86,4% e cobertura de 15,6%). A aplicação também usa regras de vocativo e protege números e trocas de locutor. No reprocessamento dos finais arquivados em `reports/referencia-gpu-literal/configurado`, a legenda passou de uma para 20 vírgulas. Das 84 da referência humana, nove coincidiram após o alinhamento das palavras, ante zero na legenda original. A restauração é conservadora e a edição humana ainda difere em falas corridas.
+
+As quatro suítes CTest passaram no perfil Linux CPU. A janela Qt fora de tela exibiu a prévia e o final do WAV. O decodificador do simulador Evertz recebeu a vírgula de “Oi, pessoal” em loopback.
