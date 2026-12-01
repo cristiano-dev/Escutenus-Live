@@ -3,6 +3,9 @@
 O Escutenus Live é uma aplicação desktop de legendagem ao vivo em português
 brasileiro para Windows e Linux.
 
+Siga o [CONTRIBUTING.md](CONTRIBUTING.md) para trabalhar com branches,
+registrar commits e criar tags de versão.
+
 ## Desenvolvimento
 
 - Trabalhe em etapas verificáveis e mantenha o projeto compilável e testável
@@ -12,6 +15,9 @@ brasileiro para Windows e Linux.
 - Respeite os limites entre os módulos. Use as interfaces de fontes de áudio,
   motor de fala e destinos de legenda para permitir testes sem equipamento
   físico.
+- Inclua em cada build a versão do Escutenus Live e o hash do commit Git
+  usado na compilação. Derive a versão das releases da tag correspondente.
+  Exiba a versão e o hash na tela Sobre e no diagnóstico.
 - Ao alterar uma dependência de inferência, registre o commit, os patches, as
   opções de build, as versões dos modelos e os hashes dos binários distribuídos.
   Documente as licenças e condições de distribuição dos artefatos afetados.

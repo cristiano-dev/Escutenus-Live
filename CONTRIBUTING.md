@@ -1,8 +1,13 @@
-# Regras de Commit
+# Regras de contribuição
 
-Este projeto adota o padrão baseado na [Conventional Commits 1.0.0](https://www.conventionalcommits.org/pt-br/v1.0.0/) para padronizar as mensagens de commit.
+Padrão baseado na [Conventional Commits 1.0.0](https://www.conventionalcommits.org/pt-br/v1.0.0/) para padronizar as mensagens de commit.
 
-## Estrutura
+## Branches e tags
+
+- Faça todo o desenvolvimento em uma branch de desenvolvimento. Use a `main` para integrar alterações concluídas.
+- A `main` deve sempre apontar para um commit com tag de versão. A cada integração, atribua uma tag ao commit resultante seguindo o versionamento semântico descrito abaixo.
+
+## Estrutura do commit
 
 ```text
 <tipo>[(escopo)][!]: <descrição>
@@ -18,7 +23,7 @@ Este projeto adota o padrão baseado na [Conventional Commits 1.0.0](https://www
 - **Corpo:** opcional, em PT-BR, separado da descrição por uma linha em branco.
 - **Rodapé:** opcional, exceto pela identificação de IA quando aplicável. Textos em PT-BR, preservando identificadores em inglês, nomes oficiais, URLs e valores técnicos.
 
-## Prefixos principais
+## Prefixos
 
 | Prefixo | Finalidade |
 | --- | --- |
@@ -52,45 +57,18 @@ BREAKING CHANGE: os endpoints antigos não estão mais disponíveis.
 
 Os demais prefixos não possuem impacto obrigatório no versionamento, salvo quando sinalizam uma alteração incompatível.
 
-## Identificação e rastreabilidade de IA
+## Créditos de IA
 
-Todo commit que contenha alterações realizadas ou orientadas por inteligência artificial deve registrar a participação da IA nos rodapés da mensagem.
+Se a IA fez ou orientou alguma alteração, mantenha a autoria registrada pelo Git e acrescente os créditos ao fim da mensagem, após uma linha em branco.
 
-| Rodapé | Finalidade | Obrigatoriedade |
-| --- | --- | --- |
-| `AI-Model:` | Nome e versão do modelo utilizado. | Obrigatório quando houver participação de IA. |
-| `AI-Provider:` | Provedor responsável pelo modelo. | Quando identificável. |
-| `Chat-Ref:` | URL da conversa que originou a alteração. | Quando disponível. |
-
-### Regras de identificação
-
-- Informar o nome e a versão exata do modelo, quando conhecidos.
-- Preservar os nomes oficiais dos modelos e provedores.
-- Informar variantes ou codinomes somente quando confirmados.
-- Utilizar `AI-Model: unknown` quando não for possível identificar o modelo.
-- Omitir `AI-Provider:` quando o provedor não for identificável.
-- Omitir `Chat-Ref:` quando a URL não estiver disponível.
-- Nunca inventar modelos, versões, codinomes, identificadores ou URLs.
-- Se mais de um modelo participar da alteração, repetir o rodapé `AI-Model:` para cada modelo, acompanhando-o dos demais rodapés aplicáveis.
-- Preferir a URL original e privada da conversa. Não criar links públicos automaticamente nem incluir credenciais, tokens ou informações sensíveis.
-- Separar os rodapés da descrição ou do corpo por uma linha em branco.
-- Não modificar a autoria humana registrada pelo Git apenas para atribuir crédito à IA.
-- Quando não houver participação de IA, não incluir esses rodapés.
-
-Esses rodapés são extensões personalizadas do projeto, compatíveis com Conventional Commits, e não alteram o versionamento semântico.
-
-### Exemplo de commit com participação de IA
+- `AI-Model` é obrigatório nesses commits. Use o nome oficial e a versão, quando conhecida. Use `AI-Model: unknown` se o modelo for desconhecido. Registre um rodapé por modelo utilizado.
+- `Chat-Ref` é opcional. Se incluído, use a URL original da conversa, preferencialmente privada e livre de credenciais ou outros dados sensíveis.
 
 ```text
-feat(auth): implementar autenticação JWT
-
-Adicionar validação de tokens e controle de expiração das sessões.
+docs: atualizar instruções de instalação
 
 AI-Model: GPT-6.2
-AI-Provider: OpenAI
 ```
-
-Quando a URL da conversa estiver disponível, acrescentar `Chat-Ref:` seguido da URL real. Não registrar URLs fictícias nem marcadores de preenchimento em commits reais.
 
 ## Boas práticas
 
