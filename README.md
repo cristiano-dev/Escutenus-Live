@@ -1,6 +1,8 @@
 # Escutenus Live
 
-Estação de legendagem local em português brasileiro para Qt 6. A prévia exibe hipóteses de fala em streaming. O envio opcional publica os finais com locutores anônimos e texto normalizado em CEA-608 por Control-A/TCP.
+Estação de legendagem local em português brasileiro para Qt 6. Nesta variante, a primeira prévia usa o idioma pt-PT do Nemotron. Os caminhos de modelos e as demais configurações são aproveitados da instalação existente. A escolha feita em **Configuração e instalação → Idioma** fica salva em preferências próprias desta variante. Na linha de comando, o campo `language` do JSON tem prioridade sobre o padrão pt-PT.
+
+A prévia exibe hipóteses de fala em streaming. O envio opcional publica os finais com locutores anônimos e texto normalizado em CEA-608 por Control-A/TCP.
 
 - [Instalação, operação e compilação](docs/instalacao.md)
 - [Arquitetura e protocolo](docs/arquitetura.md)

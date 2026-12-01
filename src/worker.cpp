@@ -69,7 +69,7 @@ class Recognizer {
             config.diar = &speakers;
         check(nemo_speech_asr_create(&config, &handle));
         auto opts = nemo_speech_asr_recognition_options_default();
-        auto language = cfg["language"].toString("pt-BR").toUtf8();
+        auto language = cfg["language"].toString("pt-PT").toUtf8();
         opts.language_code = language.constData();
         opts.interim_results = true;
         opts.enable_word_time_offsets = true;

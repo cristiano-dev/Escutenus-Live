@@ -460,7 +460,7 @@ class Window final : public QMainWindow {
         language->addItem("Português brasileiro", "pt-BR");
         language->addItem("Português de Portugal", "pt-PT");
         language->addItem("Automático", "auto");
-        auto savedLanguage = saved["language"].toString("pt-BR");
+        auto savedLanguage = saved["language"].toString("pt-PT");
         // The installed Nemotron prompt dictionary maps the legacy "pt" alias to pt-PT.
         if (savedLanguage == "pt")
             savedLanguage = "pt-PT";

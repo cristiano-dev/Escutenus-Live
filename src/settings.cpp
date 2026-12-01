@@ -25,8 +25,8 @@ void checkFile(const QString &path, const QByteArray &expected) {
     if (!hash.addData(&file) || hash.result().toHex() != expected)
         fail("SHA-256 incompatível: " + path);
 }
-QString settingsPath() {
-    return QStandardPaths::writableLocation(QStandardPaths::AppConfigLocation) + "/preferencias.json";
+QString settingsPath(const QString &name = "preferencias-pt-pt.json") {
+    return QStandardPaths::writableLocation(QStandardPaths::AppConfigLocation) + "/" + name;
 }
 } // namespace
 QString dataDir() {
@@ -34,6 +34,9 @@ QString dataDir() {
 }
 QJsonObject loadSettings() {
     QFile file(settingsPath());
+    const bool firstRun = !file.exists();
+    if (firstRun)
+        file.setFileName(settingsPath("preferencias.json"));
     if (!file.exists())
         return {};
     if (!file.open(QIODevice::ReadOnly) || file.size() > 128 * 1024)
@@ -49,6 +52,8 @@ QJsonObject loadSettings() {
     }
     if (cfg["schema"] != 1)
         fail("Esquema de preferências incompatível");
+    if (firstRun)
+        cfg["language"] = "pt-PT";
     return cfg;
 }
 void saveSettings(QJsonObject cfg) {
