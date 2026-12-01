@@ -1,0 +1,7 @@
+diff --git a/VERSION b/VERSION
+index 95f41e3..7ab5f31 100644
+--- a/VERSION
++++ b/VERSION
+@@ -1 +1 @@
+-NEMO_SPEECH_VERSION: 0.3.0
++NEMO_SPEECH_VERSION: 0.4.0

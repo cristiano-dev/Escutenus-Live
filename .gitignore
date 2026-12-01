@@ -1,0 +1,9 @@
+/build*/
+/dist/
+/reports/
+__pycache__/
+*.pyc
+/tests/fixtures/audio/*/*.wav
+/tests/fixtures/audio/*/*.mp4
+/tests/fixtures/audio/*/transcricao.txt
+/tests/fixtures/audio/*/locutores.json

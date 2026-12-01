@@ -1,0 +1,6 @@
+546585e024e5bc63d98f5c1b238a72e0b238ee6ebbcc18e39e7fe91c18d9ad47  lib/libggml-base.so.0.25.1
+480839752797f0148041bb936965f0f3dc6e03bd1dec08bab599836f2d1e85ff  lib/libggml-cpu.so.0.25.1
+12fb31457019ed7a329cada177f5430eaaee575419a58bdb5d5e84a3592cf972  lib/libggml.so.0.25.1
+067dfb516e654bddf0ee3de7a418a74caca853155a8c6d403c7f9d0814a62bdd  lib/libnemo_speech_asr.so
+482bc3d453943c3f5508865267ba22e1f9a357e20d1e539408f45fae86608475  lib/libnemo_speech_asr_c.so.1
+2b32b7a9f1d9b89894220a4f66415d0c3d1e367d2aa49f9f5b1c6f6533436584  lib/libnemo_speech_text_normalization.so

@@ -1,0 +1,87 @@
+diff --git a/include/nemo_speech/asr.h b/include/nemo_speech/asr.h
+index 8658345..c1f5488 100644
+--- a/include/nemo_speech/asr.h
++++ b/include/nemo_speech/asr.h
+@@ -281,6 +281,9 @@ NEMO_SPEECH_ASR_API void nemo_speech_asr_stream_close(nemo_speech_asr_stream* st
+ // per-result.
+
+ NEMO_SPEECH_ASR_API bool nemo_speech_asr_result_is_final(const nemo_speech_asr_result* result);
++// Punctuation emitted after the preceding final result. Owned by result.
++NEMO_SPEECH_ASR_API const char*
++nemo_speech_asr_result_late_punctuation(const nemo_speech_asr_result* result);
+ // Seconds of audio decoded so far, excluding audio buffered as lookahead; the
+ // whole input duration on the end-of-stream result.
+ NEMO_SPEECH_ASR_API float nemo_speech_asr_result_audio_processed(
+diff --git a/src/asr/c_api.cpp b/src/asr/c_api.cpp
+index 184d0cc..7f9eeb1 100644
+--- a/src/asr/c_api.cpp
++++ b/src/asr/c_api.cpp
+@@ -455,6 +455,10 @@ bool
+ nemo_speech_asr_result_is_final(const nemo_speech_asr_result* result) {
+     return result ? result->value.is_final : false;
+ }
++const char*
++nemo_speech_asr_result_late_punctuation(const nemo_speech_asr_result* result) {
++    return result ? result->value.late_punctuation.c_str() : "";
++}
+ float
+ nemo_speech_asr_result_audio_processed(const nemo_speech_asr_result* result) {
+     return result ? result->value.audio_processed : 0.0f;
+diff --git a/src/runtime/ggml/session.cpp b/src/runtime/ggml/session.cpp
+index deac300..3fad6b3 100644
+--- a/src/runtime/ggml/session.cpp
++++ b/src/runtime/ggml/session.cpp
+@@ -841,10 +841,34 @@ Session::run_impl(
+     // aborts the process.
+     struct SchedResetGuard {
+         ggml_backend_sched_t s = nullptr;
+-        ~SchedResetGuard() {
+-            if (s)
++        struct Source {
++            ggml_tensor* node;
++            int index;
++            ggml_tensor* tensor;
++        };
++        std::vector<Source> sources;
++        void preserve_sources(ggml_cgraph* graph) {
++            for (int i = 0; i < ggml_graph_n_nodes(graph); ++i) {
++                ggml_tensor* node = ggml_graph_node(graph, i);
++                for (int j = 0; j < GGML_MAX_SRC; ++j) {
++                    if (node->src[j] != nullptr)
++                        sources.push_back({node, j, node->src[j]});
++                }
++            }
++        }
++        void reset() {
++            if (s) {
+                 ggml_backend_sched_reset(s);
++                // Splitting rewrites cross-backend inputs to copies owned by
++                // the scheduler. A cached graph must retain its original
++                // inputs: the next allocation can reuse those copies for a
++                // different tensor shape.
++                for (const auto& source : sources)
++                    source.node->src[source.index] = source.tensor;
++                s = nullptr;
++            }
+         }
++        ~SchedResetGuard() { reset(); }
+     } sched_guard;
+
+     static const bool t_log = std::getenv("NEMO_SPEECH_TIMING") != nullptr;
+@@ -898,6 +922,7 @@ Session::run_impl(
+             }
+         }
+
++        sched_guard.preserve_sources(cr.gf);
+         sched_guard.s = sched.get();
+         if (!ggml_backend_sched_alloc_graph(sched.get(), cr.gf)) {
+             GGMLF_LOG_ERROR("Failed to allocate graph\n");
+@@ -998,6 +1023,8 @@ Session::run_impl(
+         }
+     }
+     catch (...) {
++        // Restore while the graph is still alive, before evicting a failed entry.
++        sched_guard.reset();
+         if (fresh) {
+             auto lru_it = std::find(run_cache_lru_.begin(), run_cache_lru_.end(), key);
+             if (lru_it != run_cache_lru_.end())

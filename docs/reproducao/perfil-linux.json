@@ -1,0 +1,21 @@
+{
+  "cpu": {
+    "commit": "20999cc921d2b14aa58708f61756a8b2e787ba20",
+    "tag": "v0.3.0",
+    "opcoes": "cmake/runtime-cpu.cmake",
+    "correcoes": ["caa3f47c7c75fa2e9e6340272ebad57c1647dd44","c540e21167017d2e34444f2fc2d70649065dc500"],
+    "patches_ggml": "série upstream em patches/series; hashes em patches-cpu.sha256",
+    "patches_locais_runtime": [],
+    "hashes": "runtime-cpu.sha256"
+  },
+  "gtx960": {
+    "commit_base_upstream": "536b17a41bef62d2a67a40ed3df61df26a4389fe",
+    "commit_checkout_local": "ff54eec64ff45a97eb0d1c7e837adddee79eab05",
+    "patches_de_inferencia": ["versao-gtx960.patch","runtime-gtx960.patch"],
+    "arquitetura_cuda": "sm_52",
+    "toolkit": "12.9.1",
+    "ggml_fa": false,
+    "hashes": "runtime-gtx960.sha256",
+    "distribuicao": "Perfil de laboratório. O tar.gz contém o perfil CPU."
+  }
+}

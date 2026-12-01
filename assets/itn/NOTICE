@@ -1,0 +1,3 @@
+Portuguese inverse text normalization grammars derived from NVIDIA NeMo Text Processing 1.2.0.
+Copyright NVIDIA Corporation and contributors. Apache License 2.0.
+FAR files compiled for Escutenus Live using Pynini 2.1.7. See tools/build_grammars.py.

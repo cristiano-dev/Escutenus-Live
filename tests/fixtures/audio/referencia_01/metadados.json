@@ -1,0 +1,9 @@
+{
+  "versao": 1,
+  "origem": "Arquivos fornecidos no diretório de referência do projeto. A transcrição é a referência textual entregue pelo responsável.",
+  "permissao": "Uso local no desenvolvimento solicitado. Autoria, revisão nominal e autorização de redistribuição não informadas.",
+  "audio": {"arquivo":"audio.wav","formato":"RIFF WAV PCM s16le","taxa_hz":16000,"canais":1,"amostras":10400043,"duracao_s":650.0026875,"sha256":"b506b7e9f2a17ecd915e0423bf37063f650cef1bb9456166640cd05a7ffcf3a3"},
+  "texto": {"arquivo":"transcricao.txt","codificacao":"UTF-8","sha256":"e51bcd303bb96f7cd4c711ec83f1ac2629168002db198d115c6b91dafb84276e"},
+  "video": {"arquivo":"video.mp4","uso":"Original preservado","sha256":"2ef0ebecf33d35569aeb2df61bf0e8ac648c06f7fdcef1bbd743a88e0a94d19a"},
+  "locutores": null
+}
