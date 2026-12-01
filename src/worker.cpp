@@ -96,6 +96,7 @@ class Recognizer {
         return {{"type", "ready"},
                 {"backend", gpu < 0 ? "CPU" : "CUDA0"},
                 {"runtime", version},
+                {"languagePrompt", QString::fromUtf8(language)},
                 {"warning", warning},
                 {"itn", QJsonArray::fromStringList(itn ? itn->classes() : QStringList{})}};
     }

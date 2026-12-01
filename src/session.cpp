@@ -2,7 +2,6 @@
 #include "captions.h"
 #include "protocol.h"
 #include "publication.h"
-#include "punctuation.h"
 #include "settings.h"
 #include <QCoreApplication>
 #include <QDir>
@@ -97,21 +96,16 @@ void processStream(const QJsonObject &cfg, SessionControls &controls, const Even
     auto notify = [&](QString text, int discarded = 0) {
         event({{"type", "notice"}, {"text", text}, {"discarded", discarded}});
     };
-    const auto language = cfg["language"].toString("pt-BR");
-    auto portuguese = [&](const QJsonObject &result) {
-        const auto code = language == "auto" ? result["language"].toString() : language;
-        return code.section('-', 0, 0).compare("pt", Qt::CaseInsensitive) == 0;
-    };
     auto publish = [&](bool flush) {
         while (auto result = pending.take(clock.elapsed(), flush)) {
             auto obj = std::move(*result);
-            auto text = builder.confirmed(obj, portuguese(obj));
+            auto text = builder.confirmed(obj);
             obj["caption"] = text;
             obj["eligible"] = bool(sink) && obj["eligible"].toBool() &&
                               obj["outputGeneration"].toInteger() == outputGeneration;
             event(obj);
             if (!text.isEmpty() && obj["eligible"].toBool())
-                sink->publish(onAir.confirmed(obj, portuguese(obj)));
+                sink->publish(onAir.confirmed(obj));
         }
     };
     auto results = [&](const QJsonObject &response) {
@@ -127,8 +121,7 @@ void processStream(const QJsonObject &cfg, SessionControls &controls, const Even
             }
             processed = obj["processed"].toDouble();
             if (obj["type"] == "partial") {
-                const auto text = obj["text"].toString();
-                obj["caption"] = portuguese(obj) ? restorePortugueseCommas(text) : text;
+                obj["caption"] = obj["text"];
                 event(obj);
                 continue;
             }

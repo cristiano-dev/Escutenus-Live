@@ -1,33 +1,23 @@
 #include "captions.h"
 #include "protocol.h"
-#include "punctuation.h"
+#include <QRegularExpression>
 
-QString CaptionBuilder::confirmed(const QJsonObject &event, bool portuguese) {
+QString CaptionBuilder::confirmed(const QJsonObject &event) {
     if (event["type"] != "final")
         return {};
     auto words = event["display"].toArray();
-    const auto format = [portuguese](const QString &s) { return portuguese ? restorePortugueseCommas(s) : s; };
     if (words.isEmpty())
-        return format(event["text"].toString().trimmed());
+        return event["text"].toString().trimmed();
     QStringList text;
-    QStringList turn;
-    auto finishTurn = [&] {
-        if (!turn.isEmpty())
-            text << format(turn.join(' '));
-        turn.clear();
-    };
     for (const auto &word : words) {
         auto w = word.toObject();
         auto who = w["speaker"].toInt();
-        if (who > 0 && who != previous) {
-            finishTurn();
+        if (who > 0 && who != previous)
             text << QString(">> L%1").arg(who);
-        }
         if (who > 0)
             previous = who;
-        turn << w["text"].toString();
+        text << w["text"].toString();
     }
-    finishTurn();
     return text.join(' ').trimmed();
 }
 Encoder608::Encoder608(int channel, int rows) : service(channel), height(rows) {

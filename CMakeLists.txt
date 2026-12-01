@@ -12,9 +12,7 @@ find_package(Qt6 6.4 REQUIRED COMPONENTS Core Network Widgets)
 add_custom_target(build_identity ALL
   COMMAND "${CMAKE_COMMAND}" "-DSOURCE=${PROJECT_SOURCE_DIR}" "-DOUTPUT=${PROJECT_BINARY_DIR}/identity.h"
     -P "${PROJECT_SOURCE_DIR}/cmake/identity.cmake" BYPRODUCTS "${PROJECT_BINARY_DIR}/identity.h")
-add_library(studio STATIC src/protocol.cpp src/publication.cpp src/audio.cpp src/captions.cpp src/punctuation.cpp src/evertz.cpp src/session.cpp src/settings.cpp)
-qt_add_resources(studio "comma_model" PREFIX "/punctuation" BASE assets/punctuation
-  FILES assets/punctuation/pt-comma.tsv)
+add_library(studio STATIC src/protocol.cpp src/publication.cpp src/audio.cpp src/captions.cpp src/evertz.cpp src/session.cpp src/settings.cpp)
 target_include_directories(studio PUBLIC src "${PROJECT_BINARY_DIR}")
 target_link_libraries(studio PUBLIC Qt6::Core Qt6::Network)
 add_dependencies(studio build_identity)

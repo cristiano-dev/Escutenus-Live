@@ -203,7 +203,8 @@ class Window final : public QMainWindow {
                 for (auto cls : obj["itn"].toArray())
                     classes << cls.toString();
                 availability->setText(classes.isEmpty() ? "ITN inativa ou indisponível" : classes.join(", "));
-                status(obj["runtime"].toString() + " · " + backend->text() + " · " + availability->text());
+                status(obj["runtime"].toString() + " · " + backend->text() + " · " +
+                       obj["languagePrompt"].toString() + " · " + availability->text());
                 if (!obj["warning"].toString().isEmpty())
                     status(obj["warning"].toString());
             } else if (kind == "disconnected") {
@@ -457,8 +458,13 @@ class Window final : public QMainWindow {
         profile->setCurrentIndex(saved["profile"].toInt(1));
         fields->addRow("Perfil", profile);
         language->addItem("Português brasileiro", "pt-BR");
+        language->addItem("Português de Portugal", "pt-PT");
         language->addItem("Automático", "auto");
-        language->setCurrentIndex(qMax(0, language->findData(saved["language"].toString())));
+        auto savedLanguage = saved["language"].toString("pt-BR");
+        // The installed Nemotron prompt dictionary maps the legacy "pt" alias to pt-PT.
+        if (savedLanguage == "pt")
+            savedLanguage = "pt-PT";
+        language->setCurrentIndex(qMax(0, language->findData(savedLanguage)));
         fields->addRow("Idioma", language);
         wait->setValue(saved["speakerWaitMs"].toInt(250));
         fields->addRow("Prazo para locutor", wait);

@@ -1,7 +1,6 @@
 #include "audio.h"
 #include "captions.h"
 #include "protocol.h"
-#include "punctuation.h"
 #include "publication.h"
 #include "session.h"
 #include <QtTest>
@@ -105,22 +104,6 @@ class Studio : public QObject {
         encoder.clear();
         encoder.encode(QString(32, 'x'));
         QVERIFY(encoder.encode("fim").startsWith(QByteArray::fromHex("142d1460")));
-    }
-    void virgulas_data() {
-        QTest::addColumn<QString>("spoken");
-        QTest::addColumn<QString>("expected");
-        QTest::newRow("saudacao") << "Oi meu amigo seja bem vinda minha amiga"
-                                  << "Oi, meu amigo, seja bem vinda, minha amiga";
-        QTest::newRow("conjuncao") << "Eu queria ir mas estava tarde" << "Eu queria ir, mas estava tarde";
-        QTest::newRow("nativo") << "Eu queria ir, mas estava tarde." << "Eu queria ir, mas estava tarde.";
-        QTest::newRow("decimal") << "Custou R$ 12,50 hoje." << "Custou R$ 12,50 hoje.";
-        QTest::newRow("sujeito") << "Meu amigo chegou cedo" << "Meu amigo chegou cedo";
-    }
-    void virgulas() {
-        QFETCH(QString, spoken);
-        QFETCH(QString, expected);
-        QCOMPARE(restorePortugueseCommas(spoken), expected);
-        QCOMPARE(restorePortugueseCommas(expected), expected);
     }
     void falantes() {
         CaptionBuilder builder;

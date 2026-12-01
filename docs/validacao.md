@@ -38,3 +38,15 @@ No Linux x86-64 com NeMo-Speech.cpp 0.3.0 em CPU, o WAV derivado de seis segundo
 No teste jornalístico independente do Porttinari r2.16, o classificador isolado acertou 273 posições, inseriu 43 vírgulas extras e omitiu 1.474 (precisão de 86,4% e cobertura de 15,6%). A aplicação também usa regras de vocativo e protege números e trocas de locutor. No reprocessamento dos finais arquivados em `reports/referencia-gpu-literal/configurado`, a legenda passou de uma para 20 vírgulas. Das 84 da referência humana, nove coincidiram após o alinhamento das palavras, ante zero na legenda original. A restauração é conservadora e a edição humana ainda difere em falas corridas.
 
 As quatro suítes CTest passaram no perfil Linux CPU. A janela Qt fora de tela exibiu a prévia e o final do WAV. O decodificador do simulador Evertz recebeu a vírgula de “Oi, pessoal” em loopback.
+
+## Pontuação nativa por idioma
+
+O ensaio anterior de restauração descreve o commit `1cb6582`. As variantes com pontuação nativa retiram esse classificador e as expressões de saudação. Com o mesmo WAV e os mesmos pesos Q8_0, o CLI NeMo-Speech.cpp 0.3.0 em CPU recebeu três trechos de 24 segundos iniciados em 0, 319 e 623 s. Um segundo de silêncio separou os trechos. O modo streaming usou endpointing, tempos de palavra e contexto direito de um frame. As contagens abaixo são de vírgulas nas palavras emitidas pelo modelo.
+
+| Idioma solicitado | Início | Meio | Fim |
+|---|---:|---:|---:|
+| pt-BR | 0 | 0 | 0 |
+| pt-PT | 3 | 3 | 3 |
+| auto | 3 | 1 | 3 |
+
+No pt-BR, ampliar o contexto direito para 6 ou 13 frames também produziu zero vírgulas nas três amostras. Cada idioma condiciona toda a transcrição e pode mudar as palavras reconhecidas. A seleção fica em **Configuração e instalação → Idioma**. O diagnóstico registra o código enviado ao modelo.

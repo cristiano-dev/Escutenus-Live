@@ -70,8 +70,11 @@ class Integration(unittest.TestCase):
                 run = self.run_pipe(0, ms)
                 self.assertEqual(run.returncode, 0, run.stderr)
                 events = [json.loads(s) for s in run.stdout.splitlines()]
-                partial = next(e for e in events if e["type"] == "partial")
-                self.assertEqual((partial["text"], partial["caption"]), ("Olá pessoal", "Olá, pessoal"))
+                partials = [e for e in events if e["type"] == "partial"]
+                self.assertEqual(partials[0]["caption"], "Olá pessoal")
+                self.assertTrue(all(e["caption"] == e["text"] for e in partials))
+                if len(partials) > 1:
+                    self.assertEqual(partials[-1]["caption"], "Olá, pessoal")
                 levels = [e for e in events if e["type"] == "level"]
                 self.assertEqual(levels[-1]["seq"], len(levels) - 1)
                 self.assertEqual(
@@ -148,7 +151,7 @@ class Integration(unittest.TestCase):
         self.assertEqual(screens[-1], ">> L1 Oi, pessoal >> L2 ação já.")
         raw = bytes.fromhex("".join(e["hex"] for e in logs if e["evento"] == "bytes"))
         self.assertIn(bytes.fromhex("013320342043310d00142c14251460"), raw)
-        self.assertNotIn(b"revisado", raw)
+        self.assertNotIn(b"Ol", raw)
         self.assertTrue(raw.endswith(bytes.fromhex("142c03")))
 
     def test_disconnect_and_new_session(self):
