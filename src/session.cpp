@@ -121,7 +121,7 @@ void processStream(const QJsonObject &cfg, SessionControls &controls, const Even
             }
             processed = obj["processed"].toDouble();
             if (obj["type"] == "partial") {
-                obj["caption"] = obj["text"];
+                obj["caption"] = obj.value("text");
                 event(obj);
                 continue;
             }
