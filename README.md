@@ -1,6 +1,6 @@
 # Escutenus Live
 
-Estação de legendagem local em português brasileiro para Qt 6. Nesta variante, a primeira prévia usa o idioma pt-PT do Nemotron. Os caminhos de modelos e as demais configurações são aproveitados da instalação existente. A escolha feita em **Configuração e instalação → Idioma** fica salva em preferências próprias desta variante. Na linha de comando, o campo `language` do JSON tem prioridade sobre o padrão pt-PT.
+Estação de legendagem local em português brasileiro para Qt 6. Por padrão, o Escutenus Live usa o perfil **pt-PT** do Nemotron para transcrever e pontuar a fala. Para escolher outro perfil, use **Configuração e instalação → Idioma**. O aplicativo lembra essa escolha nas próximas prévias e reaproveita os modelos já instalados. Na linha de comando, o campo `language` do JSON define o perfil da sessão.
 
 A prévia exibe hipóteses de fala em streaming. O envio opcional publica os finais com locutores anônimos e texto normalizado em CEA-608 por Control-A/TCP.
 
@@ -27,7 +27,7 @@ Exemplo de configuração para reprodução de referência:
   "asr": "/modelos/asr.gguf",
   "diar": "/modelos/diar.gguf",
   "grammar": "/modelos/pt",
-  "language": "pt-BR",
+  "language": "pt-PT",
   "endpointMs": 800,
   "segmentMs": 8000,
   "speakerWaitMs": 250,
